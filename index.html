@@ -765,13 +765,7 @@
       "admin_nongjrong": "clouds123",
       "admin_homestay": "meghalaya500"
     };
-
-    const DEFAULT_GALLERY = [
-      { src: "images/hero-sunrise.jpg", caption: "Sunrise over the sea of clouds at Nongjrong" },
-      { src: "images/homestay-exterior.jpg", caption: "Ridge-top houses near Nongjrong viewpoint" },
-      { src: "images/sea-of-clouds.jpg", caption: "Sea of clouds – the magic of Nongjrong" },
-      { src: "images/dorm-bed.jpg", caption: "Clean & simple dorm bed at the homestay" }
-    ];
+const DEFAULT_GALLERY = [];
 
     // ========== STATE ==========
     let currentUser = null;
@@ -791,13 +785,13 @@
         gallery = [...DEFAULT_GALLERY];
       }
 
-      const savedSite = localStorage.getItem("nongjrong_site");
-      if (savedSite) {
-        try {
-          siteData = { ...siteData, ...JSON.parse(savedSite) };
-        } catch (e) {}
-      }
+     const savedGallery = localStorage.getItem("nongjrong_gallery");
 
+gallery = savedGallery
+  ? JSON.parse(savedGallery).filter(item =>
+      item.src && item.src.startsWith("data:image/")
+    )
+  : [];
       const savedUser = sessionStorage.getItem("nongjrong_admin");
       if (savedUser && ADMINS[savedUser]) {
         currentUser = savedUser;
